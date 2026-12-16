@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha — One Piece Store</title>
+    <link rel="icon" type="image/png" href="../assets.img/Bandeira.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="esqueci.css">
+</head>
+
+<body>
+
+    <div class="recovery-container">
+
+        <aside class="sidebar">
+            <a href="../index.html" class="logo-icon" title="Voltar para a Loja">海賊</a>
+            <nav class="nav-icons" aria-label="Navegação principal">
+                <a href="../index.html" title="Início">⚓</a>
+                <a href="../login/login.html" title="Login">👤</a>
+                <a href="../cadastro/cadastro.html" title="Cadastrar">📝</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="recovery-card">
+                <span class="badge">Recuperação</span>
+                <h1>Recuperar Senha</h1>
+                <p class="recovery-subtitle">Perdeu a chave do seu baú? Digite seu e-mail cadastrado abaixo para receber
+                    as instruções.</p>
+
+                <div id="feedback-msg" class="feedback-box" role="alert" hidden></div>
+
+                <form id="recoveryForm" novalidate>
+                    <div class="input-group">
+                        <label for="email-recuperacao">E-mail cadastrado</label>
+                        <input type="email" id="email-recuperacao" name="email" placeholder="seu.email@exemplo.com"
+                            autocomplete="email" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Enviar Link</button>
+                </form>
+
+                <div class="form-footer">
+                    <a href="../login/login.html">Lembrou a senha? Voltar ao Login</a>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <footer class="site-footer">
+        <p>© 2026 One Piece Store — Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

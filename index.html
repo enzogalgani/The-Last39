@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Piece Store — Tesouros da Grand Line</title>
+    <link rel="icon" type="image/png" href="assets.img/Bandeira.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body class="text-white d-flex flex-column min-vh-100">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark store-navbar border-bottom border-secondary border-opacity-25 px-3 sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning d-flex align-items-center gap-2 brand-title" href="#">
+                <img src="assets.img/Bandeira.png" alt="Jolly Roger" class="brand-logo">
+                <span>One Piece Store</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+                <div class="dropdown">
+                    <button class="btn btn-outline-warning btn-sm dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-compass me-1"></i>Tripulações
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow">
+                        <li><a class="dropdown-item crew-filter-link active" href="#produtos" data-crew="todos">Todas as Tripulações</a></li>
+                        <li><hr class="dropdown-divider border-secondary border-opacity-50"></li>
+                        <li><a class="dropdown-item crew-filter-link" href="#produtos" data-crew="chapeus">Chapéus de Palha</a></li>
+                        <li><a class="dropdown-item crew-filter-link" href="#produtos" data-crew="heart">Piratas Heart</a></li>
+                        <li><a class="dropdown-item crew-filter-link" href="#produtos" data-crew="kid">Piratas Kid</a></li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-outline-light btn-sm position-relative" type="button"
+                    data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas"
+                    title="Abrir Baú de Compras">
+                    <i class="bi bi-bag-fill me-1 text-warning"></i>
+                    <span class="d-none d-sm-inline">Baú</span>
+                    <span id="cartCountBadge"
+                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        0
+                    </span>
+                </button>
+
+                <div id="authActionContainer">
+                    <a href="./login/login.html" class="btn btn-warning btn-sm fw-semibold text-dark px-3">
+                        <i class="bi bi-person-fill me-1"></i>Entrar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4 flex-grow-1">
+
+        <!-- ALERTA PROMOCIONAL -->
+        <div class="alert alert-warning alert-dismissible fade show shadow d-flex flex-wrap align-items-center justify-content-between gap-2 promo-alert"
+            role="alert">
+            <div>
+                <i class="bi bi-megaphone-fill me-2"></i>
+                <strong>Aviso da Grand Line!</strong> Use o cupom <strong class="coupon-code">GEAR5</strong> e ganhe
+                frete grátis acima de R$ 199,00.
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" id="copyCouponBtn" class="btn btn-dark btn-sm fw-semibold">
+                    Copiar cupom
+                </button>
+                <button type="button" class="btn-close position-static m-0 p-1" data-bs-dismiss="alert"
+                    aria-label="Fechar"></button>
+            </div>
+        </div>
+
+        <!-- CARROSSEL HERO -->
+        <div id="onePieceCarousel"
+            class="carousel slide mb-4 rounded-4 overflow-hidden shadow-lg border border-warning border-opacity-25"
+            data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#onePieceCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#onePieceCarousel" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#onePieceCarousel" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="assets.img/Gear 5 luffy.jpg" class="d-block w-100 hero-slide-img" alt="Gear 5 Luffy">
+                    <div class="carousel-caption hero-caption text-start rounded-3 p-3 p-md-4">
+                        <span class="badge bg-warning text-dark mb-2">Edição Limitada</span>
+                        <h3 class="text-warning fw-bold brand-title mb-1">Gear 5 Luffy</h3>
+                        <p class="mb-2 text-light">Estátua detalhada do Capitão dos Chapéus de Palha em sua forma
+                            despertada do Deus do Sol Nika.</p>
+                        <a href="#produtos" class="btn btn-warning btn-sm fw-semibold text-dark">Explorar Tesouro</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="assets.img/Chapéu de palha.jpg" class="d-block w-100 hero-slide-img"
+                        alt="Chapéu de Palha Oficial">
+                    <div class="carousel-caption hero-caption text-start rounded-3 p-3 p-md-4">
+                        <span class="badge bg-danger mb-2">Clássico</span>
+                        <h3 class="text-warning fw-bold brand-title mb-1">Chapéu de Palha Oficial</h3>
+                        <p class="mb-2 text-light">O símbolo máximo da tripulação direto para a sua coleção ou cosplay.</p>
+                        <a href="#produtos" class="btn btn-warning btn-sm fw-semibold text-dark">Ver Produto</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="assets.img/Gomu Gomu.webp" class="d-block w-100 hero-slide-img" alt="Gomu Gomu no Mi">
+                    <div class="carousel-caption hero-caption text-start rounded-3 p-3 p-md-4">
+                        <span class="badge bg-info text-dark mb-2">Colecionável</span>
+                        <h3 class="text-warning fw-bold brand-title mb-1">Réplica Gomu Gomu no Mi</h3>
+                        <p class="mb-2 text-light">A lendária Akuma no Mi em acabamento premium para sua estante.</p>
+                        <a href="#produtos" class="btn btn-warning btn-sm fw-semibold text-dark">Conferir</a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#onePieceCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#onePieceCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próximo</span>
+            </button>
+        </div>
+
+        <!-- WIDGET DE ESTOQUE -->
+        <div class="widget mb-5">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <span class="fw-semibold">
+                    <i class="bi bi-fire text-warning me-2"></i>Estoque do Lote Especial (Gear 5)
+                </span>
+                <span class="badge bg-warning text-dark fw-bold">75% vendido — Últimas unidades</span>
+            </div>
+            <div class="progress bg-dark border border-secondary border-opacity-50" role="progressbar"
+                aria-label="Progresso do lote" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"
+                style="height: 22px;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning text-dark fw-bold"
+                    style="width: 75%">75%</div>
+            </div>
+        </div>
+
+        <!-- PRODUTOS -->
+        <section id="produtos" class="mb-5">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                <div>
+                    <h2 class="h4 mb-1 fw-bold text-warning brand-title">Destaques da Loja</h2>
+                    <p class="text-secondary small mb-0">Itens selecionados diretamente dos mares da Grand Line</p>
+                </div>
+
+                <div class="btn-group flex-wrap" role="group" aria-label="Filtrar por tripulação">
+                    <button type="button" class="btn btn-sm btn-warning text-dark fw-semibold crew-filter-btn active"
+                        data-crew="todos">Todos</button>
+                    <button type="button" class="btn btn-sm btn-outline-warning crew-filter-btn"
+                        data-crew="chapeus">Chapéus de Palha</button>
+                    <button type="button" class="btn btn-sm btn-outline-warning crew-filter-btn"
+                        data-crew="heart">Piratas Heart</button>
+                    <button type="button" class="btn btn-sm btn-outline-warning crew-filter-btn"
+                        data-crew="kid">Piratas Kid</button>
+                </div>
+            </div>
+
+            <div id="content" class="row g-4"></div>
+        </section>
+
+        <!-- PERGUNTAS FREQUENTES -->
+        <section class="mb-4">
+            <h2 class="h4 mb-3 fw-bold text-warning brand-title">Perguntas Frequentes</h2>
+            <div class="accordion shadow" id="accordionOnePiece">
+                <div class="accordion-item bg-dark bg-opacity-75 text-white border-secondary border-opacity-50">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button bg-transparent text-warning fw-semibold" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true"
+                            aria-controls="faqOne">
+                            Como funciona o prazo de entrega?
+                        </button>
+                    </h2>
+                    <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#accordionOnePiece">
+                        <div class="accordion-body text-light">
+                            Os pedidos são despachados em até 2 dias úteis e o prazo varia conforme o CEP de destino.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-dark bg-opacity-75 text-white border-secondary border-opacity-50">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed bg-transparent text-warning fw-semibold" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false"
+                            aria-controls="faqTwo">
+                            Posso trocar ou devolver um produto?
+                        </button>
+                    </h2>
+                    <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#accordionOnePiece">
+                        <div class="accordion-body text-light">
+                            Sim, você pode solicitar troca ou devolução dentro do prazo legal (7 dias após o recebimento)
+                            com o produto sem sinais de uso.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-dark bg-opacity-75 text-white border-secondary border-opacity-50">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed bg-transparent text-warning fw-semibold" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false"
+                            aria-controls="faqThree">
+                            Quais formas de pagamento são aceitas?
+                        </button>
+                    </h2>
+                    <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#accordionOnePiece">
+                        <div class="accordion-body text-light">
+                            Aceitamos Pix, cartão de crédito em até 12x e cartão de débito.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- OFFCANVAS CARRINHO (BAÚ DE COMPRAS) -->
+    <div class="offcanvas offcanvas-end text-bg-dark border-start border-warning border-opacity-25" tabindex="-1"
+        id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header border-bottom border-secondary border-opacity-50">
+            <h5 class="offcanvas-title text-warning brand-title fw-bold" id="cartOffcanvasLabel">
+                <i class="bi bi-treasure-chest me-2"></i>Seu Baú de Tesouros
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                aria-label="Fechar"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsContainer" class="flex-grow-1 overflow-auto pe-1"></div>
+
+            <div class="border-top border-secondary border-opacity-50 pt-3 mt-3">
+                <div class="input-group input-group-sm mb-2">
+                    <input type="text" id="couponInput" class="form-control bg-dark text-white border-secondary"
+                        placeholder="Cupom (ex: GEAR5)">
+                    <button class="btn btn-outline-warning" type="button" id="applyCouponBtn">Aplicar</button>
+                </div>
+                <div id="couponFeedback" class="small mb-2"></div>
+
+                <div class="d-flex justify-content-between small text-secondary mb-1">
+                    <span>Frete:</span>
+                    <span id="shippingValue">R$ 24,90</span>
+                </div>
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+                    <span>Total:</span>
+                    <span id="cartTotalValue" class="text-warning">R$ 0,00</span>
+                </div>
+
+                <button type="button" id="checkoutBtn" class="btn btn-warning w-100 fw-semibold text-dark">
+                    Finalizar Pedido <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST DE FEEDBACK -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="storeToast" class="toast align-items-center text-bg-dark border border-warning" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body text-light" id="storeToastBody">
+                    Item adicionado ao baú!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Fechar"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer mt-auto">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <p class="mb-0">© 2026 One Piece Store — Todos os direitos reservados.</p>
+            <div class="d-flex gap-3">
+                <a href="#produtos" class="footer-link">Produtos</a>
+                <a href="./login/login.html" class="footer-link">Entrar</a>
+                <a href="./cadastro/cadastro.html" class="footer-link">Cadastrar</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
